@@ -1,0 +1,62 @@
+# ==================== 服务配置 ====================
+server:
+  port: 8080
+
+spring:
+  # 数据源配置
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ohmyjava
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  # Redis 配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 10s
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+  # Sentinel 流控
+  cloud:
+    sentinel:
+      transport:
+        dashboard: 127.0.0.1:8858
+        port: 8719
+
+# ==================== MyBatis-Plus 配置 ====================
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.yuchang.ohmyjava.model.entity
+  global-config:
+    db-config:
+      id-type: auto                    # 主键自增
+      logic-delete-field: deleted      # 逻辑删除字段
+      logic-delete-value: 1            # 已删除
+      logic-not-delete-value: 0        # 未删除
+  configuration:
+    map-underscore-to-camel-case: true # 驼峰命名转换
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 开发环境打印 SQL
+
+# ==================== Knife4j (Swagger) 配置 ====================
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# ==================== 日志配置 ====================
+logging:
+  level:
+    com.yuchang.ohmyjava: debug

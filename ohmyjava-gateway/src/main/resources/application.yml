@@ -1,0 +1,36 @@
+# ==================== 网关配置 ====================
+server:
+  port: 9000
+
+spring:
+  cloud:
+    # Gateway 路由配置
+    gateway:
+      # 基于服务发现的自动路由（lb://服务名）
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      # 手动路由规则
+      routes:
+        # 业务服务路由
+        - id: ohmyjava-service
+          uri: lb://ohmyjava-service
+          predicates:
+            - Path=/api/service/**
+          filters:
+            - StripPrefix=1
+      # 默认过滤器
+      default-filters:
+        - DedupeResponseHeader=Vary Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_FIRST
+
+    # Sentinel 流控
+    sentinel:
+      transport:
+        dashboard: 127.0.0.1:8858
+        port: 8719
+
+# ==================== 日志配置 ====================
+logging:
+  level:
+    org.springframework.cloud.gateway: debug
