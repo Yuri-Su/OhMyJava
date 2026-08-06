@@ -4,7 +4,11 @@
       "Bash(rm -rf /Volumes/Workspace/Projects/JavaProjects/OhMyJava/src /Volumes/Workspace/Projects/JavaProjects/OhMyJava/.mvn /Volumes/Workspace/Projects/JavaProjects/OhMyJava/mvnw /Volumes/Workspace/Projects/JavaProjects/OhMyJava/mvnw.cmd)",
       "Bash(mvn -version)",
       "Bash(/usr/libexec/java_home -V 2>&1; ls /Volumes/Workspace/SDKMan/candidates/java/ 2>/dev/null)",
-      "Read(//Volumes/Workspace/SDKMan/candidates/java/**)"
+      "Read(//Volumes/Workspace/SDKMan/candidates/java/**)",
+      "Bash(./.hooks/mvn-wrapper.sh clean *)",
+      "Bash(find /Volumes/Workspace/Repo/Maven -path \"*spring-boot-actuator*\" -name \"*.jar\" | grep -v sources | grep -v javadoc | head -20)",
+      "Read(//Volumes/Workspace/Repo/Maven/**)",
+      "Bash(jar tf *)"
     ],
     "additionalDirectories": [
       "/Volumes/Workspace/Projects/JavaProjects/OhMyJava"

@@ -3,32 +3,28 @@ server:
   port: 8080
 
 spring:
-  # 数据源配置
+  application:
+    name: ohmyjava-service
+
+  # H2 内存数据库配置
   datasource:
-    url: jdbc:postgresql://localhost:5432/ohmyjava
-    username: postgres
-    password: postgres
-    driver-class-name: org.postgresql.Driver
+    url: jdbc:h2:mem:ohmyjava;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
 
-  # Redis 配置
-  data:
-    redis:
-      host: localhost
-      port: 6379
-      database: 0
-      timeout: 10s
-      lettuce:
-        pool:
-          max-active: 8
-          max-idle: 8
-          min-idle: 0
+  # H2 Console（开发调试用）
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
 
-  # Sentinel 流控
-  cloud:
-    sentinel:
-      transport:
-        dashboard: 127.0.0.1:8858
-        port: 8719
+  # SQL 初始化（在 MyBatis-Plus 之前执行）
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
 
 # ==================== MyBatis-Plus 配置 ====================
 mybatis-plus:
